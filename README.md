@@ -316,10 +316,11 @@ Full system architecture, ERD, API design, and engineering decisions:
 
 ---
 
-## Team
+**Built with ❤️ to solve real-world resource allocation IIT ROORKEE challenge**
+ 
+*This project demonstrates transactional database management, interactive React dashboards, and robust API design. Perfect for showcasing end-to-end full-stack capabilities, relational data modeling, and operational problem-solving.*
 
-**IIT Roorkee** — Smart Asset Management Platform  
-*Built for the Cultural Council Resource Allocation Challenge*
+**Made by Bhukya Naresh**
 
 ---
 

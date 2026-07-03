@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Root tooling (screenshot script only — optional)
+/package-lock.json
+
+# Build output
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database (legacy dev; production uses PostgreSQL)
+backend/prisma/dev.db
+backend/prisma/dev.db-journal
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE & test tooling
+.vscode/
+coverage/
+*.local
+testsprite_tests/

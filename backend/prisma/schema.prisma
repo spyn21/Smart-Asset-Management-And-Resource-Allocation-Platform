@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  name          String
+  role          String         @default("USER")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  bookings      Booking[]
+  notifications Notification[]
+  auditLogs     AuditLog[]
+}
+
+model Asset {
+  id                 String   @id @default(uuid())
+  name               String
+  category           String
+  description        String?
+  quantityTotal      Int
+  quantityAvailable  Int
+  status             String   @default("AVAILABLE")
+  condition          String   @default("Good")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  bookings           Booking[]
+
+  @@index([category])
+  @@index([status])
+}
+
+model Booking {
+  id         String   @id @default(uuid())
+  userId     String
+  assetId    String
+  quantity   Int
+  startDate  DateTime
+  endDate    DateTime
+  purpose    String?
+  status     String   @default("PENDING")
+  adminNote  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asset      Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  allocation Allocation?
+
+  @@index([userId])
+  @@index([assetId])
+  @@index([status])
+}
+
+model Allocation {
+  id         String    @id @default(uuid())
+  bookingId  String    @unique
+  quantity   Int
+  issuedAt   DateTime  @default(now())
+  dueDate    DateTime
+  returnedAt DateTime?
+  status     String    @default("ISSUED")
+  notes      String?
+  booking    Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([dueDate])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity])
+  @@index([createdAt])
+}
